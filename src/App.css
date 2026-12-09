@@ -1,38 +1,672 @@
-.App {
-  text-align: center;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background: #10130f;
+  color: #f3f5ed;
+  font-family: 'DM Sans', sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+button, input {
+  font: inherit;
 }
 
-.App-header {
-  background-color: #282c34;
+button {
+  cursor: pointer;
+}
+
+:root {
+  --green: #c2f36b;
+  --dark: #10130f;
+  --panel: #1b2019;
+  --muted: #939b8c;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #30372b;
+}
+
+.navbar h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -1px;
+}
+
+.navbar h2 span,
+.hero h1 span,
+.calculator-info h1 span,
+.result-container h1 span {
+  color: var(--green);
+}
+
+.navbar p,
+.result-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* HOME PAGE */
+
+.home-page {
   min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero {
+  min-height: 690px;
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.hero h1,
+.calculator-info h1,
+.result-container h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(43px, 5.5vw, 75px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 420px;
+  margin: 28px 0;
+}
+
+.primary-btn {
+  background: var(--green);
+  color: #14190f;
+  border: none;
+  border-radius: 5px;
+  padding: 17px 25px;
+  font-weight: 800;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #e0ff9c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #c2f34430;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 55px;
+  margin-top: 65px;
+}
+
+.hero-stats h3 {
+  color: var(--green);
+  font-size: 25px;
+  font-family: 'Space Grotesk';
+}
+
+.hero-stats p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.hero-art {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.health-circle {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #11160e;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 90px #c2f34425;
+}
+
+.health-circle span {
+  font-size: 60px;
+}
+
+.health-circle h2 {
+  font-family: 'Space Grotesk';
+  font-size: 26px;
+}
+
+.health-circle p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #46513d;
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 340px;
+  height: 340px;
+}
+
+.orbit-two {
+  width: 420px;
+  height: 420px;
+  border-style: dashed;
+}
+
+.floating-tag {
+  position: absolute;
+  background: #242c20;
+  border: 1px solid #46513d;
+  color: var(--green);
+  padding: 13px 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  z-index: 3;
+}
+
+.tag-top {
+  top: 50px;
+  right: 5px;
+}
+
+.tag-bottom {
+  bottom: 60px;
+  left: 0;
+}
+
+.home-page footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 8%;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  border-top: 1px solid #30372b;
+}
+
+/* CALCULATOR PAGE */
+
+.app-page {
+  min-height: 100vh;
+}
+
+.back-link {
+  background: none;
+  color: var(--green);
+  border: 0;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+.calculator-layout {
+  max-width: 1150px;
+  margin: auto;
+  padding: 100px 30px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.calculator-info h1 {
+  font-size: 60px;
+}
+
+.calculator-info > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 25px;
+  max-width: 400px;
+}
+
+.info-note {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid #343b2e;
+  padding-top: 25px;
+  margin-top: 65px;
+  max-width: 390px;
+}
+
+.info-note > span {
+  color: var(--green);
+  font-size: 28px;
+}
+
+.info-note h4 {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.info-note p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.input-card {
+  background: var(--panel);
+  padding: 38px;
+  border: 1px solid #35402e;
+  border-radius: 12px;
+  box-shadow: 0 25px 70px #0005;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.live-dot {
+  color: var(--green);
+}
+
+.input-card h2 {
+  font-family: 'Space Grotesk';
+  font-size: 29px;
+  margin-top: 32px;
+}
+
+.subheading {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 35px;
+}
+
+.input-card label {
+  display: block;
+  color: #e6ebdf;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  margin-top: 25px;
+}
+
+.input-card label span {
+  color: var(--muted);
+}
+
+.input-wrapper {
+  height: 60px;
+  border: 1px solid #414b38;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px #c2f34415;
+}
+
+.input-wrapper > span {
+  color: var(--green);
+  font-size: 21px;
+}
+
+.input-wrapper input {
+  background: transparent;
+  border: none;
+  outline: none;
   color: white;
+  width: 100%;
+  font-size: 17px;
 }
 
-.App-link {
-  color: #61dafb;
+.input-wrapper input::placeholder {
+  color: #65705e;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.input-wrapper b {
+  color: var(--green);
+  font-size: 11px;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 35px;
+}
+
+.privacy {
+  color: var(--muted);
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+.error {
+  color: #ff8585;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* RESULT PAGE */
+
+.result-page {
+  min-height: 100vh;
+}
+
+.result-container {
+  max-width: 1000px;
+  padding: 65px 25px;
+  margin: auto;
+}
+
+.result-container h1 {
+  font-size: 53px;
+}
+
+.result-sub {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.bmi-card,
+.details-card {
+  background: var(--panel);
+  border: 1px solid #35402e;
+  border-radius: 12px;
+  padding: 35px;
+}
+
+.metric-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.bmi-gauge {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 35px auto 25px;
+  background: conic-gradient(
+    var(--gauge-color) var(--gauge-value),
+    #394333 var(--gauge-value)
+  );
+  display: grid;
+  place-items: center;
+}
+
+.gauge-inner {
+  width: 185px;
+  height: 185px;
+  background: #1b2019;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-inner span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.gauge-inner h2 {
+  font-family: 'Space Grotesk';
+  font-size: 57px;
+  margin-top: 5px;
+}
+
+.gauge-inner p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.category {
+  text-align: center;
+  font-family: 'Space Grotesk';
+  font-size: 25px;
+}
+
+.result-message {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.details-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px 0;
+  border-bottom: 1px solid #374032;
+}
+
+.detail-row > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.detail-row > div span {
+  color: var(--green);
+  font-size: 20px;
+}
+
+.detail-row p {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.detail-row h2 {
+  font-family: 'Space Grotesk';
+  font-size: 23px;
+}
+
+.detail-row small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.health-scale {
+  margin-top: auto;
+  padding-top: 35px;
+}
+
+.health-scale > p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.scale-bar {
+  display: flex;
+  gap: 4px;
+  height: 9px;
+}
+
+.scale-bar span {
+  flex: 1;
+  border-radius: 5px;
+}
+
+.scale-bar span:nth-child(1) {
+  background: #62b9f0;
+}
+
+.scale-bar span:nth-child(2) {
+  background: #b9f36a;
+}
+
+.scale-bar span:nth-child(3) {
+  background: #f5bc61;
+}
+
+.scale-bar span:nth-child(4) {
+  background: #f17d78;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+.result-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-footer p {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+  .hero,
+  .calculator-layout,
+  .result-grid {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .hero {
+    padding-top: 65px;
+  }
+
+  .hero-art {
+    min-height: 400px;
+  }
+
+  .calculator-layout {
+    gap: 50px;
+    padding-top: 65px;
+  }
+
+  .calculator-info h1 {
+    font-size: 48px;
+  }
+
+  .result-container h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 0 6%;
+    height: 70px;
+  }
+
+  .navbar p,
+  .result-label {
+    font-size: 8px;
+  }
+
+  .hero {
+    padding: 55px 7%;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .health-circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  .orbit-one {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-two {
+    width: 330px;
+    height: 330px;
+  }
+
+  .input-card,
+  .bmi-card,
+  .details-card {
+    padding: 23px;
+  }
+
+  .calculator-layout {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .result-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-page footer {
+    gap: 15px;
+    font-size: 8px;
   }
 }
